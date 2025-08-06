@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Antrian Online</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Navigation -->
+        <nav class="nav-bar">
+            <div class="nav-brand">
+                <h1>Sistem Antrian Online</h1>
+            </div>
+            <div class="nav-menu">
+                <button class="nav-btn active" data-page="display">Display Antrian</button>
+                <button class="nav-btn" data-page="admin">Admin Panel</button>
+            </div>
+        </nav>
+
+        <!-- Display Queue Page (Public) -->
+        <div id="display-page" class="page active">
+            <header>
+                <h2>Informasi Antrian Real-time</h2>
+            </header>
+
+            <main>
+                <!-- Current Queue Section -->
+                <section class="current-queue">
+                    <h3>Antrian Saat Ini</h3>
+                    <div class="current-queue-display">
+                        <div class="queue-number" id="currentQueueNumber">
+                            <span class="number">--</span>
+                        </div>
+                        <div class="queue-info" id="currentQueueInfo">
+                            <p class="name">Belum ada antrian yang dipanggil</p>
+                            <p class="time" id="currentQueueTime">-</p>
+                        </div>
+                    </div>
+                    <div class="loading" id="currentLoading">
+                        <div class="spinner"></div>
+                        <p>Memuat data...</p>
+                    </div>
+                </section>
+
+                <!-- Waiting Queue Section -->
+                <section class="waiting-queue">
+                    <h3>Daftar Antrian Menunggu</h3>
+                    <div class="queue-list" id="waitingQueueList">
+                        <div class="empty-state">
+                            <p>Tidak ada antrian yang menunggu</p>
+                        </div>
+                    </div>
+                    <div class="loading" id="listLoading">
+                        <div class="spinner"></div>
+                        <p>Memuat data...</p>
+                    </div>
+                </section>
+            </main>
+
+            <footer>
+                <p>Update otomatis setiap 5 detik</p>
+                <p class="last-update">Terakhir update: <span id="lastUpdate">-</span></p>
+            </footer>
+        </div>
+
+        <!-- Admin Panel Page -->
+        <div id="admin-page" class="page">
+            <!-- Login Form -->
+            <div id="login-section" class="admin-section">
+                <div class="login-container">
+                    <h2>Login Admin</h2>
+                    <form id="loginForm" class="login-form">
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="password">Password</label>
+                            <input type="password" id="password" name="password" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Login</button>
+                    </form>
+                    <div id="loginError" class="error-message"></div>
+                </div>
+            </div>
+
+            <!-- Admin Dashboard -->
+            <div id="dashboard-section" class="admin-section hidden">
+                <header class="dashboard-header">
+                    <h2>Dashboard Admin</h2>
+                    <button id="logoutBtn" class="btn btn-secondary">Logout</button>
+                </header>
+
+                <!-- Queue Control Panel -->
+                <section class="queue-control">
+                    <h3>Kontrol Antrian</h3>
+                    <div class="control-buttons">
+                        <button id="previousBtn" class="btn btn-warning">← Sebelumnya</button>
+                        <button id="nextBtn" class="btn btn-success">Selanjutnya →</button>
+                    </div>
+                    <div class="current-queue-info">
+                        <h4>Antrian Saat Ini:</h4>
+                        <div id="adminCurrentQueue" class="queue-display">
+                            <span class="queue-number">--</span>
+                            <span class="queue-name">Belum ada antrian</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Add New Queue -->
+                <section class="add-queue">
+                    <h3>Tambah Antrian Baru</h3>
+                    <form id="addQueueForm" class="queue-form">
+                        <div class="form-group">
+                            <label for="customerName">Nama Pelanggan</label>
+                            <input type="text" id="customerName" name="name" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Tambah Antrian</button>
+                    </form>
+                </section>
+
+                <!-- Queue List -->
+                <section class="queue-management">
+                    <h3>Daftar Antrian</h3>
+                    <div class="queue-filters">
+                        <input type="text" id="searchQueue" placeholder="Cari nama...">
+                        <select id="statusFilter">
+                            <option value="">Semua Status</option>
+                            <option value="waiting">Menunggu</option>
+                            <option value="active">Aktif</option>
+                            <option value="completed">Selesai</option>
+                            <option value="cancelled">Dibatalkan</option>
+                        </select>
+                    </div>
+                    <div id="queueList" class="queue-table">
+                        <div class="loading">
+                            <div class="spinner"></div>
+                            <p>Memuat data...</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html> 
